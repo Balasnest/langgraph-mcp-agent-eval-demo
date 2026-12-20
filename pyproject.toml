@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langgraph-mcp-agent-eval-demo"
+version = "0.1.0"
+description = "LangGraph agent calling an authored MCP server, with an evaluation harness"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+# Pinned exactly (verified 20 Dec 2026):
+# - langgraph 1.3.3: latest stable on PyPI (released 12 Dec 2026)
+# - mcp 2.4.0: latest official MCP Python SDK (released 18 Dec 2026),
+#   implementing MCP protocol revision 2026-07-28
+dependencies = [
+    "langgraph==1.3.3",
+    "mcp==2.4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+agent-eval-demo = "agent_eval_demo.cli:main"
+agent-eval-harness = "agent_eval_demo.eval_harness:main"
+agent-eval-mcp-server = "agent_eval_demo.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
